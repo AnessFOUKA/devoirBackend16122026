@@ -5,7 +5,6 @@ namespace App\Entity;
 use App\Repository\DriverRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: DriverRepository::class)]
 class Driver
@@ -16,32 +15,25 @@ class Driver
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
-    #[Assert\NotBlank]
-    #[Assert\Length(min: 3, max: 50)]
     private ?string $firstName = null;
 
     #[ORM\Column(length: 150)]
-    #[Assert\NotBlank]
-    #[Assert\Length(min: 3, max: 150)]
     private ?string $lastName = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
-    #[Assert\NotNull]
     private ?\DateTimeImmutable $startedAt = null;
 
-    #[ORM\Column(options: ['default' => 12])]
-    #[Assert\Range(min: 0, max: 12)]
-    private int $licencePoints = 12;
+    #[ORM\Column]
+    private ?int $licencePoints = null;
 
-    #[ORM\Column(options: ['default' => false])]
-    private bool $isStarter = false;
+    #[ORM\Column]
+    private ?bool $isStarter = null;
 
-    #[ORM\Column(options: ['default' => false])]
-    private bool $isSuspended = false;
+    #[ORM\Column]
+    private ?bool $isSuspended = null;
 
     #[ORM\ManyToOne(inversedBy: 'drivers')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Assert\NotNull]
     private ?Team $team = null;
 
     public function getId(): ?int
@@ -85,7 +77,7 @@ class Driver
         return $this;
     }
 
-    public function getLicencePoints(): int
+    public function getLicencePoints(): ?int
     {
         return $this->licencePoints;
     }
@@ -97,7 +89,7 @@ class Driver
         return $this;
     }
 
-    public function isStarter(): bool
+    public function isStarter(): ?bool
     {
         return $this->isStarter;
     }
@@ -109,7 +101,7 @@ class Driver
         return $this;
     }
 
-    public function isSuspended(): bool
+    public function isSuspended(): ?bool
     {
         return $this->isSuspended;
     }
@@ -126,7 +118,7 @@ class Driver
         return $this->team;
     }
 
-    public function setTeam(Team $team): static
+    public function setTeam(?Team $team): static
     {
         $this->team = $team;
 

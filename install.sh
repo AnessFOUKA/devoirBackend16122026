@@ -11,8 +11,9 @@ apt install wget git unzip -y
 wget https://get.symfony.com/cli/installer -O - | bash
 git config --global user.email "test@gmail.com"
 git config --global user.name "My TEST"
-fi
-
 cd /var/www/html/api
 php bin/console doctrine:migrations:migrate --no-interaction
+php bin/console doctrine:fixtures:load --no-interaction
+fi
+
 exec bash /query.sh
