@@ -9,3 +9,9 @@
 
 controllers:
     resource: routing.controllers
+
+api_login_check:
+    path: /api/login_check
+    methods: [POST]
+    defaults:
+        _format: json
